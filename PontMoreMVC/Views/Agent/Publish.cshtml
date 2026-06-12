@@ -1,0 +1,100 @@
+﻿@model PublishAgentViewModel
+@{
+    ViewData["Title"] = "Publish Agent";
+}
+
+<div class="page-header">
+    <h1>Publish Agent Definition</h1>
+    <p class="subtitle">Broadcast a MIP-02 <code>kind:30360</code> event to a Nostr relay.</p>
+    <div class="pubkey-box">
+        <span class="meta-label">Your pubkey</span>
+        <span class="mono">@ViewBag.Pubkey</span>
+    </div>
+</div>
+
+<form method="post" class="publish-form">
+    @Html.AntiForgeryToken()
+
+    <div class="form-section">
+        <h2>Identity</h2>
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="input-text" />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="About"></label>
+            <textarea asp-for="About" class="input-text" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="DTag"></label>
+                <input asp-for="DTag" class="input-text" />
+            </div>
+            <div class="form-group">
+                <label asp-for="PreferredRelay"></label>
+                <input asp-for="PreferredRelay" class="input-text" />
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Capabilities</h2>
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Offers"></label>
+                <input asp-for="Offers" class="input-text" placeholder="buy-bitcoin,sell-bitcoin" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Accepts"></label>
+                <input asp-for="Accepts" class="input-text" placeholder="buy-bitcoin,sell-bitcoin" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label asp-for="FiatCurrencies"></label>
+            <input asp-for="FiatCurrencies" class="input-text" placeholder="NGN,USD" />
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Pricing</h2>
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="PricingModel"></label>
+                <select asp-for="PricingModel" class="input-text">
+                    <option>flat</option>
+                    <option>percentage</option>
+                    <option>tiered</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="FeeRatePpm"></label>
+                <input asp-for="FeeRatePpm" type="number" class="input-text" />
+            </div>
+            <div class="form-group">
+                <label asp-for="MinSats"></label>
+                <input asp-for="MinSats" type="number" class="input-text" />
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Escrow</h2>
+        <div class="form-group">
+            <label asp-for="EscrowProviderPubkey"></label>
+            <input asp-for="EscrowProviderPubkey" class="input-text mono" />
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="EscrowDescriptorDTag"></label>
+                <input asp-for="EscrowDescriptorDTag" class="input-text" />
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientHint"></label>
+                <input asp-for="ClientHint" class="input-text" />
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn-primary btn-large">Sign &amp; Publish to Relay</button>
+</form>

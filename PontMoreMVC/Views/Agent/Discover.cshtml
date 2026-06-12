@@ -1,0 +1,84 @@
+﻿@model DiscoverViewModel
+@{
+    ViewData["Title"] = "Discover Agents";
+}
+
+<div class="page-header">
+    <h1>Discover Agents</h1>
+    <p class="subtitle">Query a Nostr relay for published MIP-02 agent definitions.</p>
+</div>
+
+<form method="post" class="relay-form">
+    <div class="input-row">
+        <input type="text" name="relayUrl" value="@Model.RelayUrl" placeholder="wss://nos.lol" class="input-text" />
+        <button type="submit" class="btn-primary">Query Relay</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="alert alert-error">⚠ @Model.Error</div>
+}
+
+@if (Model.Agents.Any())
+{
+    <p class="result-count">Found <strong>@Model.Agents.Count</strong> agent(s) on @Model.RelayUrl</p>
+    <div class="agent-grid">
+        @foreach (var agent in Model.Agents)
+        {
+            <div class="agent-card">
+                <div class="agent-name">@(string.IsNullOrEmpty(agent.Name) ? "Unnamed Agent" : agent.Name)</div>
+                <div class="agent-about">@agent.About</div>
+
+                <div class="agent-meta">
+                    <div class="meta-row">
+                        <span class="meta-label">Pubkey</span>
+                        <span class="meta-value mono">@agent.Pubkey[..16]…</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Published</span>
+                        <span class="meta-value">@agent.CreatedAtUtc.ToString("dd MMM yyyy HH:mm") UTC</span>
+                    </div>
+                </div>
+
+                @if (agent.Offers.Any())
+                {
+                    <div class="tag-row">
+                        <span class="tag-label">Offers</span>
+                        @foreach (var o in agent.Offers)
+                        {
+                            <span class="badge badge-green">@o</span>
+                        }
+                    </div>
+                }
+
+                @if (agent.Accepts.Any())
+                {
+                    <div class="tag-row">
+                        <span class="tag-label">Accepts</span>
+                        @foreach (var a in agent.Accepts)
+                        {
+                            <span class="badge badge-blue">@a</span>
+                        }
+                    </div>
+                }
+
+                @if (agent.FiatCurrencies.Any())
+                {
+                    <div class="tag-row">
+                        <span class="tag-label">Fiat</span>
+                        @foreach (var f in agent.FiatCurrencies)
+                        {
+                            <span class="badge badge-gray">@f</span>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}
+
+else if (Model.Agents.Count == 0 && !string.IsNullOrEmpty(Model.RelayUrl) && string.IsNullOrEmpty(Model.Error) && Model.Queried)
+{
+    <div class="alert alert-info">No MIP-02 agents found on this relay.</div>
+}

@@ -1,0 +1,45 @@
+﻿@model PublishResultViewModel
+@{
+    ViewData["Title"] = "Publish Result";
+}
+
+<div class="page-header">
+    <h1>@(Model.Success ? "✓ Agent Published" : "✗ Publish Failed")</h1>
+</div>
+
+<div class="result-card @(Model.Success ? "result-success" : "result-error")">
+    <p class="result-message">@Model.Message</p>
+
+    @if (Model.Success)
+    {
+        <div class="result-details">
+            <div class="meta-row">
+                <span class="meta-label">Event ID</span>
+                <span class="mono">@Model.EventId</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-label">Pubkey</span>
+                <span class="mono">@Model.Pubkey</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-label">Address</span>
+                <span class="mono">@Model.Address</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-label">Relay</span>
+                <span class="mono">@Model.RelayUrl</span>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <a href="/Agent/Discover" class="btn-primary">Discover Agents</a>
+            <a href="/Agent/Publish" class="btn-secondary">Publish Another</a>
+        </div>
+    }
+    else
+    {
+        <div class="result-actions">
+            <a href="/Agent/Publish" class="btn-secondary">Try Again</a>
+        </div>
+    }
+</div>
